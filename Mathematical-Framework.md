@@ -21,7 +21,7 @@ $$
    where $\theta_{jik}$ is the angle at particle $i$ formed by neighbors $j$ and $k$, and $\xi$, $\lambda$, $\zeta$ control radial decay and angular sensitivity.
 
 3. **Bond-Orientational Order Parameters (Steinhardt Parameters)**  
-   These quantify the degree of local rotational symmetry using spherical harmonics. For a central particle $i$, neighbors within annular shells (defined by inner radii $r_{\text{inner}}$ and width $\Delta r = 0.5$) are considered.
+   These quantify the degree of local rotational symmetry using spherical harmonics. For a central particle $i$, neighbors within annular  shells (defined by inner radii $r_{\text{inner}}$ and width $\Delta r = 0.5$) are considered.
 
    For each shell and each even angular momentum $l$ (typically $l = 2, 4, 6, 8, 10, 12, 14$):
 
@@ -46,14 +46,29 @@ Softness is computed as a linear combination of the structural descriptors using
 $$
 S_i = \mathbf{w} \cdot \mathbf{x}_i + b
 $$
+
 where:
 - $\mathbf{x}_i$ is the concatenated feature vector (radial $G_\mu$ and bond-orientational $q_l$ or angular $\Psi_{\xi,\lambda,\zeta}$ for multiple shells) for particle $i$
 - $\mathbf{w}$ is the learned weight vector
 - $b$ is the bias term
 
-The SVM is trained to separate particles that undergo significant non-affine displacement ("rearranging") from those that do not, using a threshold criterion:
+The SVM is trained to separate particles that undergo significant motion. To quantify particle motion, we use the **hop parameter** $p_{\text{hop}}$, following the activated‑dynamics framework of Candelier et al. This metric measures particle displacement over a fixed observation window.
+
+For a window of 10 Lennard‑Jones time units:
 
 $$
-D^2_{\text{min},i}(t, \Delta t) > D^2_{\text{threshold}}
+p_{\text{hop}}(i,t) =
+\sqrt{
+\left\langle
+\left(\vec{r}_i(t) - \langle \vec{r}_i \rangle_{w_2}\right)^2
+\right\rangle_{w_1}
+\left\langle
+\left(\vec{r}_i(t) - \langle \vec{r}_i \rangle_{w_1}\right)^2
+\right\rangle_{w_2}
+}
 $$
+
+where the time windows are
+$w_1 = [t-5, t]$ and $w_2 = [t, t+5]$, and
+$\langle \cdot \rangle_{w_i}$ denotes an average over the corresponding half‑window.
 
