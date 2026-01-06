@@ -48,7 +48,7 @@ S_i = \mathbf{w} \cdot \mathbf{x}_i + b
 $$
 
 where:
--  $\mathbf{x}_i$ is the concatenated feature vector (radial $G_\mu$ and bond-orientational $q_l$ or angular $\Psi_{\xi,\lambda,\zeta}$ for multiple shells) for particle $i$
+-  $ \mathbf{x}_i $ is the concatenated feature vector (radial $G_\mu$ and bond-orientational $q_l$ or angular $\Psi_{\xi,\lambda,\zeta}$ for multiple shells) for particle $i$
 - $\mathbf{w}$ is the learned weight vector
 - $b$ is the bias term
 
