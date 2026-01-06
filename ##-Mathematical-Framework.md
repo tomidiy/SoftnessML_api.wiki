@@ -1,4 +1,4 @@
-## Mathematical Framework
+
 ### Local Structure Descriptors
 The local environment of each particle is characterized by radial structure functions, angular structure functions, and bond-orientational order parameters computed via spherical harmonics.
 
